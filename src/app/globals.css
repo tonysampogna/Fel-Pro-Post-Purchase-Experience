@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Fel-Pro Post-Purchase Experience Page — design tokens taken straight from
+ * the "Fel-Pro Post-Purchase Wireframes" handoff (claude.ai/design).
+ * ------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Brand */
+  --color-felpro-red: #e2231a; /* primary action / brand cue */
+  --color-felpro-gold: #c29b3f; /* thank-you banner */
+  --color-felpro-gold-ink: #2e2710;
+
+  /* Ink */
+  --color-ink: #1f1f1f;
+  --color-ink-strong: #232323;
+  --color-ink-soft: #2f2f2f;
+  --color-muted: #6f6b62;
+  --color-muted-2: #7a766e;
+  --color-faint: #a39e94;
+
+  /* Surfaces */
+  --color-paper: #ffffff;
+  --color-paper-2: #faf9f6;
+  --color-board: #eceae4;
+
+  /* Lines */
+  --color-line: #ededea;
+  --color-line-2: #e6e3db;
+  --color-line-soft: #f3f2ee;
+  --color-input-line: #d8d4cc;
+
+  /* Badge chip */
+  --color-badge-bg: #f0eeea;
+  --color-badge-border: #ddd9d1;
+  --color-part-line: #d4d0c8;
+  --color-part-ink: #5f5b53;
+
+  /* Footer */
+  --color-footer: #2a2825;
+  --color-footer-ink: #8a857c;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink-soft);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Diagonal hatch used for placeholder media (product shot, doc thumbs, video
+   posters) — mirrors the wireframe's repeating-linear-gradient swatches. */
+.hatch {
+  background: repeating-linear-gradient(
+    45deg,
+    #f0eeea,
+    #f0eeea 6px,
+    #e7e4dd 6px,
+    #e7e4dd 12px
+  );
+}
+
+/* Hide the scrollbar on the mobile carousels while keeping them scrollable. */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
