@@ -5,13 +5,22 @@
  * the "Fel-Pro Post-Purchase Wireframes" handoff (claude.ai/design).
  * ------------------------------------------------------------------------- */
 @theme {
-  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-open-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Brand */
-  --color-felpro-red: #e2231a; /* primary action / brand cue */
-  --color-felpro-gold: #c29b3f; /* thank-you banner */
+  /* Brand (defaults = Fel-Pro; overridden per [data-brand] below).
+     `felpro-red`   → brand primary (buttons, links, accents)
+     `felpro-gold`  → brand banner / accent surface
+     `on-primary`   → readable text/icon color on top of the primary color */
+  --color-felpro-red: #e2231a;
+  --color-felpro-gold: #c29b3f;
   --color-felpro-gold-ink: #2e2710;
+  --color-on-primary: #ffffff;
+
+  /* Navigation chrome (defaults; the brand blocks below re-derive these). */
+  --color-header-bg: #ffffff;
+  --color-header-fg: #6f6b62;
+  --color-header-rule: #e2231a;
 
   /* Ink */
   --color-ink: #1f1f1f;
@@ -45,10 +54,226 @@
 
 @layer base {
   body {
-    font-family: var(--font-sans);
+    background-color: #000000;
     color: var(--color-ink-soft);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+  /* Body copy uses the active brand body font; the [data-brand] wrapper
+     re-declares font-family so brand overrides flow to all children. */
+  [data-brand] {
+    font-family: var(--font-body-active, var(--font-open-sans)),
+      "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+}
+
+/* Display headlines — `font-display` resolves to the active brand display font
+   AND its correct weight (Anton/Bebas are heavy at 400; the variable fonts need
+   a bold weight to read as headlines). */
+@utility font-display {
+  font-family: var(--font-display-active, var(--font-anton)), "Helvetica Neue",
+    Impact, sans-serif;
+  font-weight: var(--font-display-weight, 400);
+  /* Casing is per-brand: most brands set headlines in all-caps; brands with a
+     mixed-case wordmark (e.g. MOOG) opt out via --font-display-transform. */
+  text-transform: var(--font-display-transform, uppercase);
+}
+
+/* ---------------------------------------------------------------------------
+ * Brand themes. Each brand only overrides the brand tokens + active fonts;
+ * the neutral palette (paper, ink, lines) is shared. Colors and fonts are
+ * sourced from the DRiV brand library (DRiV brand elements.fig).
+ * Add a new brand by copying a block and updating the six values.
+ * ------------------------------------------------------------------------- */
+/* Dark "activation" experience — translucent glass surfaces over the animated
+   brand→black gradient. The neutral tokens are flipped to dark for every brand
+   here; brand blocks only carry primary/accent/fonts. */
+[data-brand] {
+  --color-paper: #1a1a1a;
+  --color-paper-2: #1a1a1a;
+  --color-board: transparent;
+  --color-ink: #ffffff;
+  --color-ink-strong: #ffffff;
+  --color-ink-soft: rgb(255 255 255 / 0.9);
+  --color-muted: rgb(255 255 255 / 0.64);
+  --color-muted-2: rgb(255 255 255 / 0.56);
+  --color-faint: rgb(255 255 255 / 0.44);
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-2: rgb(255 255 255 / 0.14);
+  --color-line-soft: rgb(255 255 255 / 0.08);
+  --color-input-line: rgb(255 255 255 / 0.2);
+  --color-badge-bg: rgb(255 255 255 / 0.1);
+  --color-badge-border: rgb(255 255 255 / 0.18);
+  --color-part-line: rgb(255 255 255 / 0.2);
+  --color-part-ink: rgb(255 255 255 / 0.8);
+  --color-footer: rgb(0 0 0 / 0.35);
+  --color-footer-ink: rgb(255 255 255 / 0.55);
+  --color-header-bg: rgb(0 0 0 / 0.8);
+  --color-header-fg: rgb(255 255 255 / 0.7);
+  --color-header-rule: var(--color-felpro-red);
+  --hatch-a: rgb(255 255 255 / 0.05);
+  --hatch-b: rgb(255 255 255 / 0.1);
+  /* Background gradient color — defaults to the brand primary, but a brand can
+     override just the glow (e.g. Wagner pulls red from its logo). */
+  --brand-glow: var(--color-felpro-red);
+}
+
+[data-brand="felpro"] {
+  --color-felpro-red: #e2231a;
+  --color-felpro-gold: #e2231a; /* banner = brand red */
+  --color-felpro-gold-ink: #ffffff;
+  --color-on-primary: #ffffff;
+  --font-display-active: var(--font-anton);
+  --font-display-weight: 400;
+  --font-body-active: var(--font-open-sans);
+}
+[data-brand="moog"] {
+  --color-felpro-red: #0030a0; /* MOOG brand blue (pills + gradient) */
+  --color-felpro-gold: #ffd100; /* MOOG yellow (banner) */
+  --color-felpro-gold-ink: #0f293b;
+  --color-on-primary: #ffffff;
+  --font-display-active: var(--font-changa);
+  --font-display-weight: 800;
+  --font-display-transform: none; /* MOOG headlines are mixed-case */
+  --subhead-tracking: 0em; /* MOOG subheads have no extra kerning */
+  --font-body-active: var(--font-inter);
+}
+[data-brand="wagner"] {
+  --color-felpro-red: #203a70; /* Wagner blue */
+  --color-felpro-gold: #203a70; /* banner = brand blue */
+  --color-felpro-gold-ink: #ffffff;
+  --brand-glow: #cc2b27; /* gradient pulls red from the Wagner chevrons */
+  --color-on-primary: #ffffff;
+  --font-display-active: var(--font-montserrat);
+  --font-display-weight: 800;
+  --font-body-active: var(--font-roboto);
+}
+[data-brand="walker"] {
+  --color-felpro-red: #0060aa; /* Walker blue */
+  --color-felpro-gold: #0060aa; /* banner = brand blue */
+  --color-felpro-gold-ink: #ffffff;
+  --color-on-primary: #ffffff;
+  --font-display-active: var(--font-oswald);
+  --font-display-weight: 700;
+  --font-body-active: var(--font-roboto);
+}
+[data-brand="monroe"] {
+  /* On dark, Monroe's yellow is the visible primary (black would disappear). */
+  --color-felpro-red: #ffd100;
+  --color-felpro-gold: #ffd100;
+  --color-felpro-gold-ink: #1a1a1a;
+  --color-on-primary: #1a1a1a; /* dark text on yellow */
+  --font-display-active: var(--font-jost);
+  --font-display-weight: 700;
+  --font-body-active: var(--font-roboto);
+}
+
+/* ---------------------------------------------------------------------------
+ * Animated brand→black gradient background (the "activation" look). A fixed,
+ * full-viewport layer behind all content; two large brand-colored blobs slowly
+ * drift over near-black. Color comes from the active brand's --color-felpro-red.
+ * ------------------------------------------------------------------------- */
+.brand-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* Brand color pooled in the bottom-left, fading to black toward top-right. */
+  background: radial-gradient(
+      90% 90% at 0% 100%,
+      color-mix(in srgb, var(--brand-glow) 14%, transparent),
+      transparent 58%
+    ),
+    #000000;
+}
+.brand-gradient::before,
+.brand-gradient::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.5;
+}
+.brand-gradient::before {
+  width: 95vmax;
+  height: 95vmax;
+  left: -32vmax;
+  bottom: -38vmax;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--brand-glow) 48%, transparent),
+    transparent 62%
+  );
+  animation: brand-drift-1 22s ease-in-out infinite alternate;
+}
+.brand-gradient::after {
+  width: 62vmax;
+  height: 62vmax;
+  left: 2vmax;
+  bottom: -22vmax;
+  opacity: 0.4;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--brand-glow) 30%, transparent),
+    transparent 60%
+  );
+  animation: brand-drift-2 28s ease-in-out infinite alternate;
+}
+@keyframes brand-drift-1 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(9vw, -7vh) scale(1.12);
+  }
+}
+@keyframes brand-drift-2 {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(7vw, 5vh) scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-gradient::before,
+  .brand-gradient::after {
+    animation: none;
+  }
+}
+
+/* Animated film grain over the background (behind content). An oversized,
+   fixed SVG-noise layer that jitters in steps for a subtle living texture. */
+.grain {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.9'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%201%200%200%200%200'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  animation: grain 0.6s steps(1) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-3%, -2%); }
+  20% { transform: translate(-4%, 3%); }
+  30% { transform: translate(3%, -4%); }
+  40% { transform: translate(-2%, 5%); }
+  50% { transform: translate(-4%, 2%); }
+  60% { transform: translate(3%, 4%); }
+  70% { transform: translate(-3%, -3%); }
+  80% { transform: translate(4%, -2%); }
+  90% { transform: translate(-2%, 4%); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
   }
 }
 
@@ -57,10 +282,10 @@
 .hatch {
   background: repeating-linear-gradient(
     45deg,
-    #f0eeea,
-    #f0eeea 6px,
-    #e7e4dd 6px,
-    #e7e4dd 12px
+    var(--hatch-a, #f0eeea),
+    var(--hatch-a, #f0eeea) 6px,
+    var(--hatch-b, #e7e4dd) 6px,
+    var(--hatch-b, #e7e4dd) 12px
   );
 }
 

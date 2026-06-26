@@ -28,7 +28,7 @@ export function AgentWidget() {
         <button
           type="button"
           onClick={openAgent}
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-felpro-red py-3 pl-3.5 pr-4 text-white shadow-lg shadow-black/20 transition-transform hover:scale-[1.03] active:scale-95 sm:bottom-6 sm:right-6"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-white py-3 pl-3.5 pr-4 text-[#111114] shadow-lg shadow-black/30 transition-colors hover:bg-felpro-red hover:text-on-primary active:scale-95 sm:bottom-6 sm:right-6"
           aria-label="Open the Fel-Pro assistant"
         >
           <SparkleIcon className="size-5" />
@@ -44,13 +44,13 @@ export function AgentWidget() {
           className="fixed inset-x-3 bottom-3 top-[112px] z-50 flex flex-col overflow-hidden rounded-2xl border border-line-2 bg-paper shadow-2xl shadow-black/25 sm:inset-auto sm:bottom-6 sm:right-6 sm:top-auto sm:h-[560px] sm:max-h-[calc(100vh-3rem)] sm:w-[380px]"
         >
           {/* Header */}
-          <div className="flex items-center gap-3 bg-felpro-red px-4 py-3 text-white">
+          <div className="flex items-center gap-3 bg-felpro-red px-4 py-3 text-on-primary">
             <span className="flex size-9 items-center justify-center rounded-full bg-white/15">
               <SparkleIcon className="size-5" />
             </span>
             <div className="flex-1">
               <div className="text-sm font-bold leading-tight">Fel-Pro Assistant</div>
-              <div className="font-mono text-[10px] text-white/80">AI · replies in seconds</div>
+              <div className="font-mono text-[10px] text-on-primary/80">AI · replies in seconds</div>
             </div>
             <button
               type="button"
@@ -90,7 +90,7 @@ export function AgentWidget() {
               type="submit"
               aria-label="Send"
               disabled={!draft.trim()}
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-felpro-red text-white transition-opacity disabled:opacity-40"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-felpro-red text-on-primary transition-opacity disabled:opacity-40"
             >
               <SendIcon className="size-4" />
             </button>
@@ -115,7 +115,7 @@ function Bubble({
   if (!isAgent) {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[82%] rounded-2xl rounded-br-sm bg-felpro-red px-3 py-2 text-[13px] leading-snug text-white">
+        <div className="max-w-[82%] rounded-2xl rounded-br-sm bg-felpro-red px-3 py-2 text-[13px] leading-snug text-on-primary">
           {message.text}
         </div>
       </div>
@@ -124,7 +124,7 @@ function Bubble({
 
   return (
     <div className="flex gap-2">
-      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-felpro-red text-white">
+      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-felpro-red text-on-primary">
         <SparkleIcon className="size-4" />
       </span>
       <div className="min-w-0 max-w-[85%] space-y-2">
@@ -141,7 +141,7 @@ function Bubble({
                 key={chip.action}
                 type="button"
                 onClick={() => onChip(chip.action, chip.label)}
-                className="rounded-full border border-felpro-red/40 bg-paper px-3 py-1 text-[12px] font-semibold text-felpro-red transition-colors hover:bg-felpro-red hover:text-white"
+                className="rounded-full border border-white/40 bg-paper px-3 py-1 text-[12px] font-semibold text-white transition-colors hover:bg-white hover:text-[#111114]"
               >
                 {chip.label}
               </button>
@@ -167,7 +167,7 @@ function ResourceCard({ card }: { card: AgentCard }) {
       <span className="hatch size-9 shrink-0 rounded-lg border border-badge-border" />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5">
-          <span className="inline-flex items-center rounded border border-badge-border bg-badge-bg px-1.5 py-0.5 font-mono text-[8px] font-bold tracking-[0.08em] text-muted-2">
+          <span className="inline-flex items-center rounded-full bg-felpro-red px-2 py-0.5 font-mono text-[8px] font-bold tracking-[0.08em] text-on-primary">
             {card.kind}
           </span>
           {card.meta && (
@@ -178,7 +178,7 @@ function ResourceCard({ card }: { card: AgentCard }) {
           {card.label}
         </span>
       </span>
-      <span className="shrink-0 whitespace-nowrap text-[11px] font-bold text-felpro-red">
+      <span className="shrink-0 whitespace-nowrap text-[11px] font-bold text-white">
         {card.cta}
       </span>
     </a>
@@ -188,7 +188,7 @@ function ResourceCard({ card }: { card: AgentCard }) {
 function Typing() {
   return (
     <div className="flex gap-2">
-      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-felpro-red text-white">
+      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-felpro-red text-on-primary">
         <SparkleIcon className="size-4" />
       </span>
       <div className="flex items-center gap-1 rounded-2xl rounded-tl-sm border border-line-2 bg-paper px-3 py-2.5">

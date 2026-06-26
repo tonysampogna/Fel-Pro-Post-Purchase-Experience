@@ -43,7 +43,7 @@ function Segment({
       aria-selected={active}
       onClick={onClick}
       className={`rounded-full px-3 py-1 text-[11px] font-bold tracking-wide transition-colors lg:px-4 lg:py-1.5 lg:text-xs ${
-        active ? "bg-felpro-red text-white" : "text-muted-2 hover:text-ink-soft"
+        active ? "bg-felpro-red text-on-primary" : "text-muted-2 hover:text-ink-soft"
       }`}
     >
       {children}

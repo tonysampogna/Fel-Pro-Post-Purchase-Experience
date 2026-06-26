@@ -9,12 +9,12 @@ export function AssistantFeedbackPrompt() {
   const { startFeedback } = useAgent();
 
   return (
-    <section className="mt-8 lg:mt-9 lg:border-t lg:border-line lg:pt-8">
-      <div className="-mx-5 border-t border-line bg-paper-2 px-5 py-7 text-center lg:mx-0 lg:rounded-xl lg:border lg:border-line-2 lg:px-6 lg:py-8">
-        <span className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-felpro-red text-white">
+    <section className="mt-12 lg:mt-16 lg:border-t lg:border-line lg:pt-10">
+      <div className="-mx-5 bg-paper-2 px-5 py-7 text-center lg:mx-0 lg:rounded-xl lg:px-6 lg:py-8">
+        <span className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-felpro-red text-on-primary">
           <SparkleIcon className="size-6" />
         </span>
-        <h2 className="text-[16px] font-bold text-ink-strong lg:text-[18px]">
+        <h2 className="font-display text-[20px] text-ink-strong lg:text-[24px]">
           Questions or feedback?
         </h2>
         <p className="mx-auto mt-1.5 max-w-[420px] text-[13px] leading-relaxed text-muted-2">
@@ -25,7 +25,7 @@ export function AssistantFeedbackPrompt() {
         <button
           type="button"
           onClick={startFeedback}
-          className="mt-4 inline-flex h-11 items-center gap-2 rounded-lg bg-felpro-red px-6 text-sm font-bold text-white transition-colors hover:bg-felpro-red/90"
+          className="mt-4 inline-flex h-11 items-center gap-2 rounded-lg bg-white px-6 text-sm font-bold text-[#111114] transition-colors hover:bg-felpro-red hover:text-on-primary"
         >
           <SparkleIcon className="size-4" />
           Start a conversation

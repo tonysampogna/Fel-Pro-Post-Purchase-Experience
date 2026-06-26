@@ -4,9 +4,9 @@ import { FieldLabel, Input } from "./sections";
 /* Traditional experience: a static feedback form. */
 export function FeedbackForm() {
   return (
-    <section className="mt-8 lg:mt-9 lg:border-t lg:border-line lg:pt-8">
-      <form className="-mx-5 border-t border-line bg-paper-2 px-5 py-6 lg:mx-0 lg:rounded-xl lg:border lg:border-line-2 lg:px-[22px] lg:py-[22px]">
-        <h2 className="text-[15px] font-bold text-ink-strong lg:text-[17px]">
+    <section className="mt-12 lg:mt-16 lg:border-t lg:border-line lg:pt-10">
+      <form className="-mx-5 bg-paper-2 px-5 py-6 lg:mx-0 lg:rounded-xl lg:px-[22px] lg:py-[22px]">
+        <h2 className="font-display text-[19px] text-ink-strong lg:text-[22px]">
           Questions or feedback?
         </h2>
         <p className="mb-3.5 mt-1 text-xs text-muted-2 lg:mb-4">
@@ -16,7 +16,7 @@ export function FeedbackForm() {
         <FieldLabel>Feedback Type</FieldLabel>
         <select
           defaultValue="Question"
-          className="mb-3 h-[38px] w-full rounded-lg border border-input-line bg-paper px-3 text-[13px] text-ink-soft outline-none focus:border-felpro-red lg:h-10"
+          className="mb-3 h-[38px] w-full rounded-lg bg-[#282828] px-3 text-[13px] text-ink-soft outline-none focus:bg-[#303030] lg:h-10"
         >
           {FEEDBACK_TYPES.map((t) => (
             <option key={t}>{t}</option>
@@ -43,7 +43,7 @@ export function FeedbackForm() {
         <FieldLabel>Comments</FieldLabel>
         <textarea
           rows={3}
-          className="mb-3 min-h-[70px] w-full resize-y rounded-lg border border-input-line bg-paper px-3 py-2 text-[13px] text-ink-soft outline-none focus:border-felpro-red lg:min-h-[84px]"
+          className="mb-3 min-h-[70px] w-full resize-y rounded-lg bg-[#282828] px-3 py-2 text-[13px] text-ink-soft outline-none focus:bg-[#303030] lg:min-h-[84px]"
         />
 
         <label className="mb-4 flex items-start gap-2 lg:mb-[18px]">
@@ -58,7 +58,7 @@ export function FeedbackForm() {
 
         <button
           type="submit"
-          className="h-11 w-full rounded-lg bg-felpro-red text-sm font-bold text-white transition-colors hover:bg-felpro-red/90 lg:h-[46px]"
+          className="h-11 w-full rounded-lg bg-white text-sm font-bold text-[#111114] transition-colors hover:bg-felpro-red hover:text-on-primary lg:h-[46px]"
         >
           Submit Feedback
         </button>

@@ -8,7 +8,7 @@
  * action that calls the Anthropic API and returns the same shape.
  * ------------------------------------------------------------------------- */
 
-import { DOCUMENTS, VIDEOS, ARTICLES, FEEDBACK_TYPES, PRODUCT } from "./product";
+import { DOCUMENTS, VIDEOS, FEEDBACK_TYPES, PRODUCT } from "./product";
 
 export type AgentCard = {
   kind: "PDF" | "VIDEO" | "ARTICLE" | "ACTION";

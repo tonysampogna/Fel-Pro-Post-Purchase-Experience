@@ -25,7 +25,7 @@ export function AiSearch() {
   };
 
   return (
-    <section className="mb-8 rounded-2xl border border-line-2 bg-paper-2 p-4 lg:mb-10 lg:p-5">
+    <section className="mt-6 rounded-2xl bg-paper p-4 lg:mt-8 lg:p-5">
       <div className="mb-2.5 flex items-center gap-2">
         <SparkleIcon className="size-4 text-felpro-red" />
         <span className="text-[13px] font-bold text-ink-strong lg:text-sm">
@@ -42,7 +42,7 @@ export function AiSearch() {
         />
         <button
           type="submit"
-          className="h-11 shrink-0 rounded-xl bg-felpro-red px-5 text-[13px] font-bold text-white transition-colors hover:bg-felpro-red/90 lg:text-sm"
+          className="h-11 shrink-0 rounded-xl bg-white px-5 text-[13px] font-bold text-[#111114] transition-colors hover:bg-felpro-red hover:text-on-primary lg:text-sm"
         >
           Ask
         </button>
